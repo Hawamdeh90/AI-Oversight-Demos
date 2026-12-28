@@ -4,7 +4,7 @@
 [![Automated Tests](https://github.com/Hawamdeh90/AI-Oversight-Demos/actions/workflows/tests.yml/badge.svg)](https://github.com/Hawamdeh90/AI-Oversight-Demos/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Release%20Candidate-blue?style=flat-square)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-blue?style=flat-square)](https://github.com/Hawamdeh90/AI-Oversight-Demos/releases/tag/v1.0.0)
 
 An educational collection of interactive demonstrations exploring human oversight, independent verification and responsible decision-making in autonomous AI systems.
 
@@ -192,7 +192,7 @@ On 28 December 2026, all 36 original tests and 13 new dashboard tests passed thr
 
 GitHub Actions automatically executes the test suite on pushes to the main branch and pull requests targeting the main branch.
 
-The live badge at the top of this README displays the default-branch workflow status. The first release is being prepared as v1.0.0.
+The live badge at the top of this README displays the default-branch workflow status. The first public release is available as [v1.0.0](https://github.com/Hawamdeh90/AI-Oversight-Demos/releases/tag/v1.0.0).
 
 ## Repository Structure
 
