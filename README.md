@@ -21,7 +21,7 @@ This project explores practical approaches to keeping humans informed and involv
 | [Human-in-the-Loop](demos/human_in_the_loop.py) | Human approval before simulated agent execution | Implemented and tested |
 | [Uncertainty Awareness](demos/uncertainty_awareness.py) | Communicating illustrative confidence to human reviewers | Implemented and tested |
 | [Independent Verification](demos/independent_verification.py) | SHA-256 integrity checking of a simulated document transfer | Implemented and tested |
-| Interactive Dashboard | Exploring oversight scenarios through a visual interface | Planned |
+| [Interactive Dashboard](app.py) | Interactive interface for the three demonstrations | Implemented; headless tests passed |
 
 ## Demo 01 — Human-in-the-Loop
 
@@ -78,6 +78,29 @@ The reference digest is assumed to have been obtained from a trusted source. A m
 
 All document transfers are synthetic, and no external services are accessed.
 
+## Interactive Dashboard
+
+The Streamlit dashboard provides an overview and separate interactive views for all three demonstrations. It imports and reuses the existing Python modules rather than duplicating their verification or decision logic.
+
+- Review decisions, attempt a simulated action, and reset the approval workflow.
+- Inspect illustrative confidence scores and accept or defer simulated suggestions.
+- Compute and compare document digests using the independent verification function.
+
+The interface uses session-local state. Refreshing or restarting a session may reset its state; no persistent decision records, real actions or user research data are collected.
+
+### Launch the dashboard
+
+Install the runtime dependency from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Open the local URL printed by Streamlit. The CLI demonstrations remain available separately.
+
+The dashboard has passed headless interface tests; visual browser review is pending.
+
 ## Project Objectives
 
 - Illustrate practical human oversight mechanisms.
@@ -92,7 +115,7 @@ All document transfers are synthetic, and no external services are accessed.
 - Pytest
 - Git and GitHub
 - GitHub Actions for continuous integration
-- Streamlit (planned)
+- Streamlit 1.69.0
 
 ## Getting Started
 
@@ -143,7 +166,7 @@ python -m pytest tests/ -v
 
 ## Automated Testing
 
-The repository includes automated unit tests and command-line interaction tests for all three implemented demonstrations.
+The repository includes automated unit tests, command-line interaction tests and headless Streamlit interface tests.
 
 | Test category | Number of tests |
 |---|---:|
@@ -158,17 +181,18 @@ The repository includes automated unit tests and command-line interaction tests 
 | Invalid document content type | 1 |
 | Interactive verification scenarios | 3 |
 | Invalid verification input | 1 |
-| **Total** | **36** |
+| Interactive dashboard navigation and behaviour | 13 |
+| **Total** | **49** |
 
 ### Verified Testing Milestone
 
-On 28 December 2026, all 36 tests passed successfully through GitHub Actions (6 for Demo 01, 17 for Demo 02 and 13 for Demo 03).
+On 28 December 2026, all 36 original tests and 13 new dashboard tests passed through GitHub Actions (49 tests total).
 
-[View verified workflow execution](https://github.com/Hawamdeh90/AI-Oversight-Demos/actions/runs/52194084299)
+[View verified dashboard workflow execution](https://github.com/Hawamdeh90/AI-Oversight-Demos/actions/runs/52195664566)
 
 GitHub Actions automatically executes the test suite on pushes to the main branch and pull requests targeting the main branch.
 
-The live badge at the top of this README displays the latest workflow status.
+The live badge at the top of this README displays the default-branch workflow status. See the linked dashboard pull-request workflow for feature-branch validation.
 
 ## Repository Structure
 
@@ -177,6 +201,8 @@ AI-Oversight-Demos/
 ├── .github/
 │   └── workflows/
 │       └── tests.yml
+├── .streamlit/
+│   └── config.toml
 ├── demos/
 │   ├── human_in_the_loop.py
 │   ├── uncertainty_awareness.py
@@ -184,7 +210,10 @@ AI-Oversight-Demos/
 ├── tests/
 │   ├── test_human_in_the_loop.py
 │   ├── test_uncertainty_awareness.py
-│   └── test_independent_verification.py
+│   ├── test_independent_verification.py
+│   └── test_dashboard.py
+├── app.py
+├── requirements.txt
 ├── requirements-dev.txt
 ├── .gitignore
 ├── LICENSE
