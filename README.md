@@ -4,7 +4,7 @@
 [![Automated Tests](https://github.com/Hawamdeh90/AI-Oversight-Demos/actions/workflows/tests.yml/badge.svg)](https://github.com/Hawamdeh90/AI-Oversight-Demos/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
-![Status](https://img.shields.io/badge/Status-In%20Development-orange?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Release%20Candidate-blue?style=flat-square)
 
 An educational collection of interactive demonstrations exploring human oversight, independent verification and responsible decision-making in autonomous AI systems.
 
@@ -99,7 +99,7 @@ python -m streamlit run app.py --server.address 127.0.0.1
 
 Open the local URL printed by Streamlit. The CLI demonstrations remain available separately.
 
-The dashboard has passed headless interface tests; visual browser review is pending.
+The dashboard has passed automated headless interface tests. The repository owner has also completed manual acceptance testing in a running local browser.
 
 ## Project Objectives
 
@@ -188,11 +188,11 @@ The repository includes automated unit tests, command-line interaction tests and
 
 On 28 December 2026, all 36 original tests and 13 new dashboard tests passed through GitHub Actions (49 tests total).
 
-[View verified dashboard workflow execution](https://github.com/Hawamdeh90/AI-Oversight-Demos/actions/runs/52195664566)
+[View verified main-branch workflow execution](https://github.com/Hawamdeh90/AI-Oversight-Demos/actions/runs/52196890447)
 
 GitHub Actions automatically executes the test suite on pushes to the main branch and pull requests targeting the main branch.
 
-The live badge at the top of this README displays the default-branch workflow status. See the linked dashboard pull-request workflow for feature-branch validation.
+The live badge at the top of this README displays the default-branch workflow status. The first release is being prepared as v1.0.0.
 
 ## Repository Structure
 
