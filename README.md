@@ -20,7 +20,7 @@ This project explores practical approaches to keeping humans informed and involv
 |---|---|---|
 | [Human-in-the-Loop](demos/human_in_the_loop.py) | Human approval before simulated agent execution | Implemented and tested |
 | [Uncertainty Awareness](demos/uncertainty_awareness.py) | Communicating illustrative confidence to human reviewers | Implemented and tested |
-| Independent Verification | Checking AI-generated outputs independently | Planned |
+| [Independent Verification](demos/independent_verification.py) | SHA-256 integrity checking of a simulated document transfer | Implemented and tested |
 | Interactive Dashboard | Exploring oversight scenarios through a visual interface | Planned |
 
 ## Demo 01 — Human-in-the-Loop
@@ -65,6 +65,19 @@ The confidence scores are synthetic and uncalibrated. They must not be interpret
 
 No real AI model is used, and no external support tickets are routed.
 
+## Demo 03 — Independent Verification
+
+This demonstration illustrates independent integrity checking of a simulated document transfer using SHA-256.
+
+- A simulated agent reports that a document transfer is complete.
+- A separate verification function computes the digest of the received bytes.
+- The computed digest is compared with a predefined reference digest.
+- Unchanged, modified and incomplete documents illustrate match and mismatch outcomes.
+
+The reference digest is assumed to have been obtained from a trusted source. A match establishes consistency with that reference, not the truthfulness or authenticity of the document's contents or the overall reliability of the agent.
+
+All document transfers are synthetic, and no external services are accessed.
+
 ## Project Objectives
 
 - Illustrate practical human oversight mechanisms.
@@ -108,13 +121,21 @@ Select a scenario by entering a number from 1 to 4.
 
 Then enter `a` to accept the suggestion or `d` to defer for manual review.
 
-### 4. Install testing dependencies
+### 4. Run Demo 03 — Independent Verification
+
+```bash
+python demos/independent_verification.py
+```
+
+Select a document scenario by entering a number from 1 to 3. The program displays the reference digest, independently computed digest and verification result.
+
+### 5. Install testing dependencies
 
 ```bash
 python -m pip install -r requirements-dev.txt
 ```
 
-### 5. Run automated tests
+### 6. Run automated tests
 
 ```bash
 python -m pytest tests/ -v
@@ -122,7 +143,7 @@ python -m pytest tests/ -v
 
 ## Automated Testing
 
-The repository includes automated unit tests and command-line interaction tests for both implemented demonstrations.
+The repository includes automated unit tests and command-line interaction tests for all three implemented demonstrations.
 
 | Test category | Number of tests |
 |---|---:|
@@ -131,13 +152,19 @@ The repository includes automated unit tests and command-line interaction tests 
 | Invalid confidence values | 5 |
 | Interactive uncertainty scenarios | 4 |
 | Invalid command-line inputs | 1 |
-| **Total** | **23** |
+| Document integrity scenarios | 3 |
+| Uppercase digest normalisation | 1 |
+| Invalid reference digests | 4 |
+| Invalid document content type | 1 |
+| Interactive verification scenarios | 3 |
+| Invalid verification input | 1 |
+| **Total** | **36** |
 
 ### Verified Testing Milestone
 
-On 28 December 2026, all 23 tests passed successfully through GitHub Actions.
+On 28 December 2026, all 36 tests passed successfully through GitHub Actions (6 for Demo 01, 17 for Demo 02 and 13 for Demo 03).
 
-[View verified workflow execution](https://github.com/Hawamdeh90/AI-Oversight-Demos/actions/runs/52192983287)
+[View verified workflow execution](https://github.com/Hawamdeh90/AI-Oversight-Demos/actions/runs/52194084299)
 
 GitHub Actions automatically executes the test suite on pushes to the main branch and pull requests targeting the main branch.
 
@@ -152,10 +179,12 @@ AI-Oversight-Demos/
 │       └── tests.yml
 ├── demos/
 │   ├── human_in_the_loop.py
-│   └── uncertainty_awareness.py
+│   ├── uncertainty_awareness.py
+│   └── independent_verification.py
 ├── tests/
 │   ├── test_human_in_the_loop.py
-│   └── test_uncertainty_awareness.py
+│   ├── test_uncertainty_awareness.py
+│   └── test_independent_verification.py
 ├── requirements-dev.txt
 ├── .gitignore
 ├── LICENSE
@@ -170,7 +199,7 @@ This repository is not a validated research benchmark or a production safety sys
 
 Successful software tests establish the expected behaviour of the tested implementations. They do not demonstrate comprehensive test coverage or constitute empirical evidence of human oversight effectiveness.
 
-Confidence thresholds and review guidance are illustrative and should not be used as operational safety policies without appropriate validation.
+Confidence thresholds and review guidance are illustrative and should not be used as operational safety policies without appropriate validation. SHA-256 integrity checking depends on the trusted reference digest and does not independently establish authenticity or semantic correctness.
 
 ## Author
 
