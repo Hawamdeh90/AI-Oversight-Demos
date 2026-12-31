@@ -6,13 +6,13 @@
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 [![Release](https://img.shields.io/badge/Release-v1.0.0-blue?style=flat-square)](https://github.com/Hawamdeh90/AI-Oversight-Demos/releases/tag/v1.0.0)
 
-An educational collection of interactive demonstrations exploring human oversight, independent verification and responsible decision-making in autonomous AI systems.
+I developed these interactive educational demonstrations to illustrate human oversight, independent verification and responsible decision-making in autonomous AI systems.
 
 ## Overview
 
 As AI systems become increasingly autonomous, effective human oversight remains an important challenge.
 
-This project explores practical approaches to keeping humans informed and involved in AI-assisted decisions through accessible, synthetic demonstrations.
+My aim is to make these concepts accessible through simple, synthetic examples that researchers, students and developers can explore.
 
 ## Demonstrations
 
@@ -99,9 +99,9 @@ python -m streamlit run app.py --server.address 127.0.0.1
 
 Open the local URL printed by Streamlit. The CLI demonstrations remain available separately.
 
-The dashboard has passed automated headless interface tests. The repository owner has also completed manual acceptance testing in a running local browser.
+The dashboard has passed automated headless interface tests. I also completed manual acceptance testing in a running local browser.
 
-## Project Objectives
+## What I aim to demonstrate
 
 - Illustrate practical human oversight mechanisms.
 - Demonstrate responsible AI-assisted decision-making.
@@ -230,13 +230,9 @@ Successful software tests establish the expected behaviour of the tested impleme
 
 Confidence thresholds and review guidance are illustrative and should not be used as operational safety policies without appropriate validation. SHA-256 integrity checking depends on the trusted reference digest and does not independently establish authenticity or semantic correctness.
 
-## Author
+## About me
 
-**Mustafa Al Hawamdeh**
-
-PhD Researcher at Cardiff Metropolitan University
-
-Research interests: Human-Centred AI, Autonomous AI Systems, Human Oversight and Verification.
+I'm Mustafa Al Hawamdeh, a PhD researcher at Cardiff Metropolitan University. My research interests include Human-Centred AI, Autonomous AI Systems, Human Oversight and Verification.
 
 [GitHub Profile](https://github.com/Hawamdeh90) | [LinkedIn](https://www.linkedin.com/in/mustafa-al-hawamdeh-6026282a2/)
 
